@@ -17,12 +17,32 @@ summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 .faq-chev{transition:transform .2s ease}
 details[open] .faq-chev{transform:rotate(180deg)}
+
+.demo-bar{background:#16181D;color:#D9DAE0;font:500 13px/1.3 system-ui,sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:0 clamp(16px,4vw,40px)}
+.demo-bar a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.demo-bar span{padding:6px 0}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:transparent;color:#1E4636;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;padding:0}
+.menu-btn span{display:block;width:24px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.hdr.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hdr.open .menu-btn span:nth-child(2){opacity:0}
+.hdr.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:860px){
+.menu-btn{display:flex}
+.hdr .nav{display:none !important;flex-basis:100%;flex-direction:column;align-items:stretch !important;gap:0 !important;padding-bottom:8px}
+.hdr.open .nav{display:flex !important}
+#contato a[href*="wa.me"]{width:100%;justify-content:center;padding:16px 18px !important;white-space:nowrap}
+#contato > div{padding:32px 22px !important;border-radius:28px !important}
+#contato > div > div{flex-basis:100% !important}
+.hdr .nav a{padding:14px 4px;border-bottom:1px solid #DDE6DF;font-size:16px !important}
+.hdr .nav a:last-child{margin-top:12px;border-bottom:0;justify-content:center;padding:12px 22px}
+}
 </style>
 </head>
 <body>
+<div class="demo-bar"><a href="../">&#8592; Ver todos os modelos</a><span>Site modelo por <strong>darlan:hora</strong></span></div>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1A2B22; background: #F7F8F3; width: 100%; overflow-x: hidden;">
 
-<header style="max-width: 1240px; margin: 0 auto; padding: 22px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box;">
+<header class="hdr" style="max-width: 1240px; margin: 0 auto; padding: 22px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box;">
 <a href="#inicio" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--primary);">
 <span style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #FFFFFF; display: flex; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"></path><path d="M2 21c0-3 1.9-5.4 5.1-6"></path></svg></span>
 <span style="display: flex; flex-direction: column; line-height: 1.15;">
@@ -30,7 +50,8 @@ details[open] .faq-chev{transform:rotate(180deg)}
 <span style="font-size: 13px; color: #4F5D55;">Nutricionista · CRN-5 00000</span>
 </span>
 </a>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px;">
+<button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav class="nav" id="menu" aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px;">
 <a href="#atendimentos" style="color: #33433A; text-decoration: none; font-size: 15px; font-weight: 500;">Atendimentos</a>
 <a href="#como-funciona" style="color: #33433A; text-decoration: none; font-size: 15px; font-weight: 500;">Como funciona</a>
 <a href="#sobre" style="color: #33433A; text-decoration: none; font-size: 15px; font-weight: 500;">Sobre</a>
@@ -202,7 +223,7 @@ details[open] .faq-chev{transform:rotate(180deg)}
 <h2 style="margin: 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: clamp(36px, 4.8vw, 60px); line-height: 1.08; letter-spacing: -1px;">Vamos conversar sobre a sua alimentação?</h2>
 <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6;">Me chama no WhatsApp pra tirar dúvidas e escolher o melhor horário pra sua consulta.</p>
 </div>
-<a href="https://wa.me/" style="display: inline-flex; align-items: center; gap: 12px; min-height: 60px; box-sizing: border-box; padding: 18px 32px; border-radius: 999px; background: var(--primary); color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path></svg>Agendar pelo WhatsApp</a>
+<a href="https://wa.me/5571900000000" data-wa="Olá, Helena! Vi seu site e quero agendar uma consulta." style="display: inline-flex; align-items: center; gap: 12px; min-height: 60px; box-sizing: border-box; padding: 18px 32px; border-radius: 999px; background: var(--primary); color: #FFFFFF; font-weight: 600; font-size: 18px; text-decoration: none;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path></svg>Agendar pelo WhatsApp</a>
 </div>
 </section>
 
@@ -212,10 +233,24 @@ details[open] .faq-chev{transform:rotate(180deg)}
 <span style="font-family: Outfit, sans-serif; font-size: 20px; font-weight: 600; color: var(--primary);">Helena Costa Nutricionista</span>
 <span>Endereço do consultório, Salvador, BA  ·  @seuperfil  ·  (71) 9XXXX-XXXX</span>
 </div>
-<span>Site modelo desenvolvido por Darlan Hora</span>
+<span>Site modelo desenvolvido por <a href="../" style="color:inherit">Darlan Hora</a></span>
 </div>
 </footer>
 
 </div>
+<script>
+(function(){
+var NUM='5571900000000';
+document.querySelectorAll('[data-wa]').forEach(function(a){
+a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(a.getAttribute('data-wa'));
+a.target='_blank';a.rel='noopener';
+});
+var hdr=document.querySelector('.hdr'),btn=document.querySelector('.menu-btn');
+if(hdr&&btn){
+btn.addEventListener('click',function(){var o=hdr.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');});
+hdr.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){hdr.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Abrir menu');});});
+}
+})();
+</script>
 </body>
 </html>

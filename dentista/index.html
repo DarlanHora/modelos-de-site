@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odonto Bianca Leal | Clínica odontológica (site modelo)</title>
+<meta name="description" content="Site modelo para clínica odontológica desenvolvido por Darlan Hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--pri:#0B5C7A;--pri-d:#08465D;--acc:#59D2BC;--bg:#F4F8FB;--ink:#102A37;--mut:#4A6270;--line:#DCE7EE}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+img,svg,iframe{max-width:100%}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--pri)}
+section[id]{scroll-margin-top:80px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.demo-bar{background:#16181D;color:#D9DAE0;font:500 13px/1.3 system-ui,sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:0 clamp(16px,4vw,40px)}
+.demo-bar a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.demo-bar span{padding:6px 0}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.hdr-in{max-width:1200px;margin:0 auto;padding:10px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.logo-ic{width:42px;height:42px;border-radius:14px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.logo b{display:block;font-size:18px;font-weight:800;line-height:1.1}
+.logo small{display:block;font-size:12px;color:var(--mut)}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.nav a:hover{color:var(--pri)}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:transparent;color:var(--ink);flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;padding:0}
+.menu-btn span{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.hdr.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hdr.open .menu-btn span:nth-child(2){opacity:0}
+.hdr.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;text-align:center}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:var(--pri-d);color:#fff}
+.btn-out{border-color:#B7CCD8;color:var(--pri);background:#fff}
+.btn-out:hover{border-color:var(--pri)}
+.nav .btn{color:#fff;font-size:15px;min-height:44px;padding:10px 20px}
+.nav .btn:hover{color:#fff}
+.hero{padding:clamp(40px,6vw,88px) 0}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero-txt{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#E2F3F7;color:var(--pri);font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--pri)}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:540px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-img{flex:1 1 380px;min-width:0;position:relative}
+.ph{background:#E3EDF3;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#4A6270;font-size:15px;font-weight:600;text-align:center;padding:16px}
+.ph svg{opacity:.8}
+.hero-img .ph{aspect-ratio:4/4.4}
+.float{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 14px 34px rgba(16,42,55,.14);display:flex;align-items:center;gap:12px;font-size:14px;max-width:260px}
+.float b{display:block;font-size:15px}
+.float .dot{width:40px;height:40px;border-radius:50%;background:var(--acc);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.f1{left:-8px;bottom:28px}
+.f2{right:-8px;top:28px}
+.trust{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px;padding-top:22px;padding-bottom:22px}
+.trust div{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.trust svg{color:var(--pri);flex:none}
+.sec{padding:clamp(56px,8vw,104px) 0}
+.sec-head{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:40px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center;align-items:center}
+.kicker{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--pri)}
+.sec h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+.sec-head p{color:var(--mut);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.card h3{font-size:21px;font-weight:700}
+.card p{color:var(--mut);font-size:15.5px}
+.card .ic{width:52px;height:52px;border-radius:16px;background:#E2F3F7;color:var(--pri);display:flex;align-items:center;justify-content:center}
+.card .more{margin-top:auto;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.about{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.about .ph{flex:1 1 340px;aspect-ratio:1/1;min-width:0}
+.about-txt{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.about-txt p{color:var(--mut);font-size:17px}
+.cro{align-self:flex-start;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.checks svg{color:var(--pri);flex:none;margin-top:3px}
+.ba-box{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.ba{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#D6E4EC;--pos:50%}
+.ba-side{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(18px,3vw,26px);letter-spacing:1px}
+.ba-before{background:#CFD8DD;color:#3E4F58;justify-content:flex-start;padding-left:8%}
+.ba-after{background:#E4F6F1;color:#0B5C7A;clip-path:inset(0 0 0 50%);justify-content:flex-end;padding-right:8%}
+.ba-tag{position:absolute;top:14px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(255,255,255,.9);color:var(--ink)}
+.ba-before .ba-tag{left:14px}
+.ba-after .ba-tag{right:14px}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:var(--pos);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;color:var(--pri);pointer-events:none}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.note{font-size:14px;color:var(--mut);text-align:center}
+.quote{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;margin:0;display:flex;flex-direction:column;gap:16px}
+.stars{color:#E0A100;display:flex;gap:2px}
+.quote blockquote{margin:0;font-size:16.5px}
+.quote figcaption{font-weight:700;color:var(--pri)}
+.conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:14px}
+.conv div{background:#fff;border:1px dashed #B7CCD8;border-radius:18px;min-height:84px;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--mut);text-align:center;padding:12px}
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 22px}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:700;font-size:17px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;color:var(--pri);transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(180deg)}
+.faq details p{padding:0 0 20px;color:var(--mut)}
+.contact{display:flex;flex-wrap:wrap;gap:24px}
+.contact-info{flex:1 1 360px;min-width:0;background:var(--pri);color:#fff;border-radius:28px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:22px}
+.contact-info h2{color:#fff}
+.contact-info .it{display:flex;gap:14px;align-items:flex-start}
+.contact-info .it b{display:block}
+.contact-info .it span{color:#D3E7EE}
+.contact-info .btn{background:var(--acc);color:var(--ink);align-self:flex-start}
+.contact-info .btn:hover{background:#7DDECB}
+.map{flex:1 1 420px;min-width:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#E3EDF3;min-height:360px;display:flex;flex-direction:column}
+.map iframe{border:0;width:100%;flex:1;min-height:320px}
+.map a{display:flex;align-items:center;justify-content:center;min-height:52px;background:#fff;font-weight:700;text-decoration:none}
+footer{background:#0C2430;color:#B9CCD6;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:32px;padding-bottom:32px}
+footer b{color:#fff}
+footer a{color:#fff}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:#1FA855;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+@media (max-width:900px){
+.menu-btn{display:flex}
+.nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:12px}
+.hdr.open .nav{display:flex}
+.nav a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.nav .btn{margin-top:12px;border-bottom:0;padding:12px 20px}
+}
+@media (max-width:560px){
+.f1{left:8px;bottom:12px}
+.f2{right:8px;top:12px}
+.float{padding:10px 12px;font-size:13px;max-width:210px}
+.row .btn{flex:1 1 100%}
+.contact-info .btn{align-self:stretch}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><a href="../">&#8592; Ver todos os modelos</a><span>Site modelo por <strong>darlan:hora</strong></span></div>
+
+<header class="hdr">
+<div class="hdr-in">
+<a class="logo" href="#inicio">
+<span class="logo-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7.5c0 2.3 1 3.6 1.6 5.6.7 2.4.9 7.9 2.9 7.9 1.6 0 1.6-4.5 3-6 .8-.8 2.2-.8 3 0 1.4 1.5 1.4 6 3 6 2 0 2.2-5.5 2.9-7.9.6-2 1.6-3.3 1.6-5.6C21 4.8 19.2 3 17 3c-2 0-3 1-5 1S9 3 7 3z"></path></svg></span>
+<span><b>Odonto Bianca Leal</b><small>Clínica odontológica</small></span>
+</a>
+<button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav class="nav" id="menu" aria-label="Principal">
+<a href="#tratamentos">Tratamentos</a>
+<a href="#dentista">A dentista</a>
+<a href="#resultados">Resultados</a>
+<a href="#convenios">Convênios</a>
+<a href="#duvidas">Dúvidas</a>
+<a href="#contato">Contato</a>
+<a class="btn btn-pri" href="https://wa.me/5571900000000" data-wa="Olá! Vi o site e quero agendar uma avaliação.">Agendar avaliação</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="wrap">
+<div class="hero-txt">
+<span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Vida Nova, Lauro de Freitas</span>
+<h1>Seu sorriso cuidado <em>com calma</em> e sem medo de dentista.</h1>
+<p class="lead">Atendimento para toda a família, explicado do começo ao fim, com pagamento facilitado e horários que cabem na sua rotina.</p>
+<div class="row">
+<a class="btn btn-pri" href="https://wa.me/5571900000000" data-wa="Olá! Vi o site e quero agendar uma avaliação."><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path></svg>Agendar pelo WhatsApp</a>
+<a class="btn btn-out" href="#tratamentos">Ver tratamentos</a>
+</div>
+</div>
+<div class="hero-img">
+<div class="ph"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>Foto da clínica ou da dentista</div>
+<div class="float f2"><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Atendemos convênios</b>Consulte o seu</span></div>
+<div class="float f1"><span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg></span><span><b>Parcelamos no cartão</b>Sem complicação</span></div>
+</div>
+</div>
+</section>
+
+<div class="trust">
+<div class="wrap">
+<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Material esterilizado</div>
+<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Atendimento de urgência</div>
+<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>Crianças e adultos</div>
+<div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>Pix, cartão e convênio</div>
+</div>
+</div>
+
+<section class="sec" id="tratamentos">
+<div class="wrap">
+<div class="sec-head">
+<span class="kicker">Tratamentos</span>
+<h2>Tudo o que seu sorriso precisa, em um lugar só</h2>
+<p>Toque no tratamento para tirar suas dúvidas direto com a gente pelo WhatsApp.</p>
+</div>
+<div class="grid">
+<article class="card">
+<span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"></path></svg></span>
+<h3>Limpeza</h3>
+<p>Remoção do tártaro e da placa, com orientação de escovação pra manter a boca saudável.</p>
+<a class="more" href="https://wa.me/5571900000000" data-wa="Olá! Quero agendar uma limpeza.">Quero agendar &#8594;</a>
+</article>
+<article class="card">
+<span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span>
+<h3>Clareamento</h3>
+<p>Dentes mais brancos com acompanhamento profissional, no consultório ou em casa.</p>
+<a class="more" href="https://wa.me/5571900000000" data-wa="Olá! Quero saber mais sobre clareamento.">Quero saber mais &#8594;</a>
+</article>
+<article class="card">
+<span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3C4.8 3 3 4.8 3 7c0 3 2 4 2 6h14c0-2 2-3 2-6 0-2.2-1.8-4-4-4-2 0-3 1-5 1S9 3 7 3z"></path><path d="M9 13v3h6v-3M10 16v2h4v-2M11 18v3h2v-3"></path></svg></span>
+<h3>Implante</h3>
+<p>Reposição do dente que falta com aparência natural e firmeza pra mastigar.</p>
+<a class="more" href="https://wa.me/5571900000000" data-wa="Olá! Quero saber mais sobre implante dentário.">Quero saber mais &#8594;</a>
+</article>
+<article class="card">
+<span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01M15 9h.01"></path></svg></span>
+<h3>Prótese</h3>
+<p>Próteses fixas e removíveis feitas sob medida pra devolver conforto e autoestima.</p>
+<a class="more" href="https://wa.me/5571900000000" data-wa="Olá! Quero saber mais sobre prótese dentária.">Quero saber mais &#8594;</a>
+</article>
+<article class="card">
+<span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20"></path><rect x="4" y="9" width="4" height="6" rx="1"></rect><rect x="10" y="9" width="4" height="6" rx="1"></rect><rect x="16" y="9" width="4" height="6" rx="1"></rect></svg></span>
+<h3>Aparelho</h3>
+<p>Ortodontia para alinhar os dentes e corrigir a mordida, com manutenção mensal.</p>
+<a class="more" href="https://wa.me/5571900000000" data-wa="Olá! Quero saber mais sobre aparelho ortodôntico.">Quero saber mais &#8594;</a>
+</article>
+<article class="card">
+<span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>
+<h3>Tratamento de canal</h3>
+<p>Alívio da dor e preservação do dente, com anestesia e todo cuidado no procedimento.</p>
+<a class="more" href="https://wa.me/5571900000000" data-wa="Olá! Estou com dor de dente e quero saber sobre tratamento de canal.">Quero saber mais &#8594;</a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="sec" id="dentista" style="background:#fff">
+<div class="wrap about">
+<div class="ph"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></svg>Foto da dentista</div>
+<div class="about-txt">
+<span class="kicker">Conheça a dentista</span>
+<h2>Dra. Bianca Leal</h2>
+<span class="cro">CRO-BA 00000</span>
+<p>Cirurgiã-dentista com atendimento para crianças e adultos. Meu compromisso é explicar cada etapa do tratamento, sem pressa e sem surpresa no valor.</p>
+<p>Sei que muita gente tem medo de dentista. Por isso o atendimento aqui é tranquilo, com conversa antes de qualquer procedimento.</p>
+<ul class="checks">
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Graduada em Odontologia</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Especialização em Ortodontia</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Atendimento humanizado</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="sec" id="resultados">
+<div class="wrap">
+<div class="sec-head center">
+<span class="kicker">Antes e depois</span>
+<h2>Veja a diferença</h2>
+<p>Arraste a barra para comparar.</p>
+</div>
+<div class="ba-box">
+<div class="ba" data-ba>
+<div class="ba-side ba-before"><span class="ba-tag">Antes</span><span>Foto<br>do antes</span></div>
+<div class="ba-side ba-after"><span class="ba-tag">Depois</span><span style="text-align:right">Foto<br>do depois</span></div>
+<span class="ba-line"></span>
+<span class="ba-knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"></path></svg></span>
+<input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+</div>
+<p class="note">Imagens ilustrativas. Os resultados variam de pessoa para pessoa.</p>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head">
+<span class="kicker">Depoimentos</span>
+<h2>Quem já sorriu com a gente</h2>
+<p style="font-size:14px">Depoimentos ilustrativos deste site modelo.</p>
+</div>
+<div class="grid">
+<figure class="quote"><span class="stars" aria-label="5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>Eu morria de medo de dentista. A doutora explicou tudo antes e não senti nada no canal.</blockquote><figcaption>Rosângela, Vida Nova</figcaption></figure>
+<figure class="quote"><span class="stars" aria-label="5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>Levei meus dois filhos e eles saíram querendo voltar. Atendimento muito paciente.</blockquote><figcaption>Marcos, Itinga</figcaption></figure>
+<figure class="quote"><span class="stars" aria-label="5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</span><blockquote>Fiz meu implante parcelado e ficou igualzinho a um dente natural. Recomendo demais.</blockquote><figcaption>Dona Cida, Portão</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="sec" id="convenios" style="background:#fff">
+<div class="wrap">
+<div class="sec-head center">
+<span class="kicker">Convênios</span>
+<h2>Convênios aceitos</h2>
+<p>Não achou o seu? Chama no WhatsApp que a gente confere.</p>
+</div>
+<div class="conv">
+<div>Logo do convênio</div><div>Logo do convênio</div><div>Logo do convênio</div><div>Logo do convênio</div><div>Logo do convênio</div><div>Logo do convênio</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="duvidas">
+<div class="wrap">
+<div class="sec-head center">
+<span class="kicker">Dúvidas</span>
+<h2>Perguntas frequentes</h2>
+</div>
+<div class="faq">
+<details><summary>A primeira avaliação é paga?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><p>A avaliação serve pra entender o que você precisa e passar o orçamento. Consulte as condições pelo WhatsApp.</p></details>
+<details><summary>Vocês atendem urgência?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><p>Sim. Se estiver com dor, mande mensagem que a gente encaixa você o quanto antes.</p></details>
+<details><summary>Dá pra parcelar o tratamento?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><p>Dá sim. Aceitamos Pix, dinheiro e cartão, com parcelamento no crédito.</p></details>
+<details><summary>Atendem crianças?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><p>Atendemos. A primeira consulta das crianças é pensada pra elas se acostumarem com o ambiente, sem pressa.</p></details>
+<details><summary>Clareamento estraga o dente?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><p>Feito com acompanhamento profissional, não. A dentista avalia antes se o clareamento é indicado pra você.</p></details>
+</div>
+</div>
+</section>
+
+<section class="sec" id="contato" style="padding-top:0">
+<div class="wrap contact">
+<div class="contact-info">
+<h2>Agende sua avaliação</h2>
+<div class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg><span><b>Endereço</b>Rua das Acácias, 120, sala 3, Vida Nova, Lauro de Freitas - BA</span></div>
+<div class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span><b>Horário</b>Segunda a sexta, 8h às 18h. Sábado, 8h às 12h.</span></div>
+<div class="it"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span><b>WhatsApp</b>(71) 90000-0000</span></div>
+<a class="btn" href="https://wa.me/5571900000000" data-wa="Olá! Vi o site e quero agendar uma avaliação.">Chamar no WhatsApp</a>
+</div>
+<div class="map">
+<iframe title="Mapa com a localização da clínica" src="https://www.google.com/maps?q=Vida+Nova,+Lauro+de+Freitas+-+BA&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Vida+Nova,+Lauro+de+Freitas+-+BA" target="_blank" rel="noopener">Abrir no Google Maps</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span><b>Odonto Bianca Leal</b> · Responsável técnica: Dra. Bianca Leal, CRO-BA 00000</span>
+<span>Site modelo desenvolvido por <a href="../">Darlan Hora</a></span>
+</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5571900000000" data-wa="Olá! Vi o site e quero agendar uma avaliação." aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path></svg></a>
+
+<script>
+(function(){
+var NUM='5571900000000';
+document.querySelectorAll('[data-wa]').forEach(function(a){
+a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(a.getAttribute('data-wa'));
+a.target='_blank';a.rel='noopener';
+});
+var hdr=document.querySelector('.hdr'),btn=document.querySelector('.menu-btn');
+if(hdr&&btn){
+btn.addEventListener('click',function(){var o=hdr.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');});
+hdr.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){hdr.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Abrir menu');});});
+}
+document.querySelectorAll('[data-ba]').forEach(function(ba){
+var r=ba.querySelector('input[type=range]'),after=ba.querySelector('.ba-after');
+var upd=function(){after.style.clipPath='inset(0 0 0 '+r.value+'%)';ba.style.setProperty('--pos',r.value+'%');};
+r.addEventListener('input',upd);upd();
+});
+})();
+</script>
+</body>
+</html>

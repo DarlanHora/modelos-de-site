@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia Pulso Forte | Musculação (site modelo)</title>
+<meta name="description" content="Site modelo para academia de musculação desenvolvido por Darlan Hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Archivo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F1B33;--navy2:#17264A;--org:#FF5A1F;--org-d:#E04612;--bg:#F3F4F7;--ink:#0F1B33;--mut:#4B5672;--line:#DADEE8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+img,svg,iframe{max-width:100%}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1;margin:0;text-transform:uppercase;letter-spacing:-.5px}
+p{margin:0}
+a{color:var(--org-d)}
+section[id]{scroll-margin-top:80px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.demo-bar{background:#16181D;color:#D9DAE0;font:500 13px/1.3 system-ui,sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding:0 clamp(16px,4vw,40px)}
+.demo-bar a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.demo-bar span{padding:6px 0}
+.hdr{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;border-bottom:4px solid var(--org)}
+.hdr-in{max-width:1200px;margin:0 auto;padding:10px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-height:44px}
+.logo-ic{width:44px;height:44px;background:var(--org);display:flex;align-items:center;justify-content:center;transform:skewX(-10deg);flex:none}
+.logo-ic svg{transform:skewX(10deg)}
+.logo b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;line-height:1;text-transform:uppercase}
+.logo small{display:block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#C2CAE0}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{text-decoration:none;color:#fff;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+.nav a:hover{color:var(--org)}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:transparent;color:#fff;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;padding:0}
+.menu-btn span{display:block;width:24px;height:3px;background:currentColor;transition:transform .2s,opacity .2s}
+.hdr.open .menu-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hdr.open .menu-btn span:nth-child(2){opacity:0}
+.hdr.open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:4px;font:700 15px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.5px;text-decoration:none;border:2px solid transparent;cursor:pointer;text-align:center}
+.btn-org{background:var(--org);color:#fff}
+.btn-org:hover{background:var(--org-d);color:#fff}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{border-color:#fff;color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2);color:#fff}
+.nav .btn{min-height:44px;padding:10px 18px;font-size:13px}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-10%;top:0;bottom:0;width:55%;background:repeating-linear-gradient(-60deg,rgba(255,90,31,.12) 0 18px,transparent 18px 44px);pointer-events:none}
+.hero .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,6vw,88px)}
+.hero-txt{flex:1 1 500px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero .eyebrow{align-self:flex-start;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;background:rgba(255,255,255,.08);padding:8px 14px;border-left:4px solid var(--org)}
+.hero h1{font-size:clamp(44px,6.6vw,88px)}
+.hero h1 span{color:var(--org)}
+.hero .lead{font-size:clamp(17px,1.7vw,20px);color:#C9D0E2;max-width:520px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.feats{display:flex;flex-wrap:wrap;gap:10px 22px;color:#DDE2EF;font-weight:600;font-size:15px}
+.feats span{display:inline-flex;align-items:center;gap:8px}
+.feats svg{color:var(--org)}
+.hero-img{flex:1 1 380px;min-width:0;position:relative}
+.hero-img .ph{aspect-ratio:4/4.6;background:var(--navy2);border:2px solid #2B3B66;clip-path:polygon(12% 0,100% 0,100% 88%,88% 100%,0 100%,0 12%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#AEB8D3;font-weight:600;text-align:center;padding:20px}
+.hero-img .stamp{position:absolute;left:-6px;bottom:24px;background:var(--org);color:#fff;padding:14px 18px;font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:15px;line-height:1.15;transform:skewX(-8deg)}
+.hero-img .stamp span{display:block;transform:skewX(8deg)}
+.sec{padding:clamp(56px,8vw,104px) 0}
+.sec-head{display:flex;flex-direction:column;gap:12px;max-width:680px;margin-bottom:40px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center;align-items:center}
+.kicker{font-weight:700;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--org-d)}
+.sec h2{font-size:clamp(34px,4.8vw,58px)}
+.sec-head p{color:var(--mut);font-size:17px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;align-items:stretch}
+.plan{background:#fff;border:2px solid var(--line);padding:28px 24px;display:flex;flex-direction:column;gap:16px;position:relative}
+.plan h3{font-size:22px}
+.plan .price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.plan .price b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:40px;line-height:1}
+.plan .price span{color:var(--mut);font-weight:600}
+.plan .total{font-size:14px;color:var(--mut);margin-top:-8px}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;color:var(--org);margin-top:3px}
+.plan .btn{margin-top:auto}
+.plan.best{background:var(--navy);color:#fff;border-color:var(--org);box-shadow:8px 8px 0 var(--org)}
+.plan.best .price span,.plan.best .total{color:#C2CAE0}
+.plan .flag{position:absolute;top:-14px;left:24px;background:var(--org);color:#fff;font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px}
+.plans-note{margin-top:20px;color:var(--mut);font-size:14px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.mod{background:#fff;padding:28px;display:flex;flex-direction:column;gap:10px}
+.mod .num{font-family:"Archivo Black",sans-serif;color:var(--org);font-size:15px}
+.mod h3{font-size:22px}
+.mod p{color:var(--mut);font-size:15.5px}
+.carousel{position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:12px;scrollbar-width:thin}
+.slide{flex:0 0 clamp(240px,32%,380px);scroll-snap-align:start;margin:0;position:relative}
+.slide .ph{aspect-ratio:4/3;background:var(--navy2);color:#AEB8D3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-weight:600;padding:16px;text-align:center}
+.slide figcaption{position:absolute;left:0;bottom:0;background:var(--org);color:#fff;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:8px 12px}
+.c-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.c-nav button{width:52px;height:52px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.c-nav button:hover{background:var(--org);border-color:var(--org)}
+.dark{background:var(--navy);color:#fff}
+.dark .sec-head p{color:#C2CAE0}
+.dark .kicker{color:var(--org)}
+.sched{display:flex;flex-wrap:wrap;gap:20px}
+.sched .box{flex:1 1 320px;min-width:0;background:#fff;border:2px solid var(--line);padding:24px}
+.sched h3{font-size:20px;margin-bottom:12px}
+.sched ul{list-style:none;margin:0;padding:0}
+.sched li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.sched li:last-child{border-bottom:0}
+.sched li span:last-child{color:var(--org-d);text-align:right}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px}
+.quote{margin:0;background:#fff;border-top:4px solid var(--org);padding:26px;display:flex;flex-direction:column;gap:14px}
+.quote blockquote{margin:0;font-size:17px}
+.quote figcaption{font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.5px}
+.trial{background:var(--org);color:#fff;position:relative;overflow:hidden}
+.trial::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-60deg,rgba(15,27,51,.08) 0 18px,transparent 18px 44px);pointer-events:none}
+.trial .wrap{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;padding-top:clamp(48px,7vw,84px);padding-bottom:clamp(48px,7vw,84px)}
+.trial h2{font-size:clamp(36px,5.4vw,66px);max-width:720px}
+.trial p{font-size:18px;margin-top:12px;max-width:560px;color:#FFF1EA}
+footer{background:#0A1326;color:#AEB8D3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:88px}
+footer b{color:#fff}
+footer a{color:#fff}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:#1FA855;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+@media (max-width:900px){
+.menu-btn{display:flex}
+.nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding-bottom:12px}
+.hdr.open .nav{display:flex}
+.nav a{padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.15);font-size:15px}
+.nav .btn{margin-top:12px;border-bottom:0}
+}
+@media (max-width:560px){
+.row .btn,.trial .btn{flex:1 1 100%}
+.slide{flex-basis:80%}
+.hero-img .stamp{left:8px;bottom:16px}
+.plan.best{box-shadow:5px 5px 0 var(--org);margin-right:5px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><a href="../">&#8592; Ver todos os modelos</a><span>Site modelo por <strong>darlan:hora</strong></span></div>
+
+<header class="hdr">
+<div class="hdr-in">
+<a class="logo" href="#inicio"><span class="logo-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"></path></svg></span><span><b>Pulso Forte</b><small>Academia</small></span></a>
+<button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<nav class="nav" id="menu" aria-label="Principal">
+<a href="#planos">Planos</a>
+<a href="#modalidades">Modalidades</a>
+<a href="#estrutura">Estrutura</a>
+<a href="#horarios">Horários</a>
+<a class="btn btn-org" href="https://wa.me/5571900000000" data-wa="Olá! Quero agendar minha aula experimental na Pulso Forte.">Aula experimental</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="wrap">
+<div class="hero-txt">
+<span class="eyebrow">Musculação em Vida Nova</span>
+<h1>Treine forte. <span>Pague pouco.</span> Comece hoje.</h1>
+<p class="lead">Aparelhos novos, professor na sala o dia todo e planos que cabem no bolso. Faça uma aula experimental e sinta a diferença.</p>
+<div class="row">
+<a class="btn btn-org" href="https://wa.me/5571900000000" data-wa="Olá! Quero agendar minha aula experimental na Pulso Forte.">Agende sua aula experimental</a>
+<a class="btn btn-ghost" href="#planos">Ver planos</a>
+</div>
+<div class="feats">
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Aberta das 5h às 23h</span>
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Ar-condicionado</span>
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Sem taxa de matrícula</span>
+</div>
+</div>
+<div class="hero-img">
+<div class="ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>Foto da academia<br>com alunos treinando</div>
+<div class="stamp"><span>1ª aula<br>grátis</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="planos">
+<div class="wrap">
+<div class="sec-head">
+<span class="kicker">Planos</span>
+<h2>Quanto mais tempo, menos você paga</h2>
+<p>Todos os planos dão acesso livre à musculação e às aulas coletivas.</p>
+</div>
+<div class="plans">
+<article class="plan">
+<h3>Mensal</h3>
+<p class="price"><b>R$ 99,90</b><span>/mês</span></p>
+<p class="total">Sem fidelidade</p>
+<ul>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Musculação liberada</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Aulas coletivas</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Treino montado pelo professor</li>
+</ul>
+<a class="btn btn-navy" href="https://wa.me/5571900000000" data-wa="Olá! Quero me matricular no plano Mensal (R$ 99,90/mês).">Quero o mensal</a>
+</article>
+<article class="plan">
+<h3>Trimestral</h3>
+<p class="price"><b>R$ 89,90</b><span>/mês</span></p>
+<p class="total">Total de R$ 269,70</p>
+<ul>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Tudo do mensal</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Avaliação física</li>
+</ul>
+<a class="btn btn-navy" href="https://wa.me/5571900000000" data-wa="Olá! Quero me matricular no plano Trimestral (R$ 89,90/mês).">Quero o trimestral</a>
+</article>
+<article class="plan">
+<h3>Semestral</h3>
+<p class="price"><b>R$ 79,90</b><span>/mês</span></p>
+<p class="total">Total de R$ 479,40</p>
+<ul>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Tudo do trimestral</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Reavaliação a cada 3 meses</li>
+</ul>
+<a class="btn btn-navy" href="https://wa.me/5571900000000" data-wa="Olá! Quero me matricular no plano Semestral (R$ 79,90/mês).">Quero o semestral</a>
+</article>
+<article class="plan best">
+<span class="flag">Mais vantajoso</span>
+<h3>Anual</h3>
+<p class="price"><b>R$ 69,90</b><span>/mês</span></p>
+<p class="total">Total de R$ 838,80</p>
+<ul>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Tudo do semestral</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Camiseta da academia</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Leve um amigo 1x por mês</li>
+</ul>
+<a class="btn btn-org" href="https://wa.me/5571900000000" data-wa="Olá! Quero me matricular no plano Anual (R$ 69,90/mês).">Quero o anual</a>
+</article>
+</div>
+<p class="plans-note">Valores de exemplo. Pagamento no Pix, cartão ou boleto.</p>
+</div>
+</section>
+
+<section class="sec" id="modalidades" style="background:#fff">
+<div class="wrap">
+<div class="sec-head">
+<span class="kicker">Modalidades</span>
+<h2>Muito além do supino</h2>
+</div>
+<div class="mods">
+<div class="mod"><span class="num">01</span><h3>Musculação</h3><p>Treino montado pro seu objetivo, com professor acompanhando na sala.</p></div>
+<div class="mod"><span class="num">02</span><h3>Funcional</h3><p>Circuito em grupo pra ganhar fôlego, força e queimar calorias.</p></div>
+<div class="mod"><span class="num">03</span><h3>Spinning</h3><p>Aula de bike com música alta e muita energia.</p></div>
+<div class="mod"><span class="num">04</span><h3>Ritmos</h3><p>Dança pra suar se divertindo, sem precisar saber dançar.</p></div>
+<div class="mod"><span class="num">05</span><h3>Muay thai</h3><p>Luta, condicionamento e defesa pessoal pra todos os níveis.</p></div>
+<div class="mod"><span class="num">06</span><h3>HIIT</h3><p>Treino curto e intenso pra quem tem pouco tempo.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec dark" id="estrutura">
+<div class="wrap">
+<div class="sec-head">
+<span class="kicker">Estrutura</span>
+<h2>Espaço pra você evoluir</h2>
+<p>Use as setas ou deslize pra ver mais.</p>
+</div>
+<div class="carousel" data-carousel>
+<div class="track" tabindex="0" aria-label="Fotos da estrutura">
+<figure class="slide"><div class="ph">Foto da área de musculação</div><figcaption>Musculação</figcaption></figure>
+<figure class="slide"><div class="ph">Foto das esteiras e bikes</div><figcaption>Cardio</figcaption></figure>
+<figure class="slide"><div class="ph">Foto dos pesos livres</div><figcaption>Peso livre</figcaption></figure>
+<figure class="slide"><div class="ph">Foto da sala de aulas</div><figcaption>Sala coletiva</figcaption></figure>
+<figure class="slide"><div class="ph">Foto dos vestiários</div><figcaption>Vestiários</figcaption></figure>
+<figure class="slide"><div class="ph">Foto da recepção</div><figcaption>Recepção</figcaption></figure>
+</div>
+<div class="c-nav">
+<button type="button" data-dir="-1" aria-label="Fotos anteriores"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" data-dir="1" aria-label="Próximas fotos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="horarios">
+<div class="wrap">
+<div class="sec-head">
+<span class="kicker">Horários</span>
+<h2>Treine na hora que der</h2>
+</div>
+<div class="sched">
+<div class="box">
+<h3>Funcionamento</h3>
+<ul>
+<li><span>Segunda a sexta</span><span>5h às 23h</span></li>
+<li><span>Sábado</span><span>7h às 17h</span></li>
+<li><span>Domingo e feriado</span><span>8h às 12h</span></li>
+</ul>
+</div>
+<div class="box">
+<h3>Aulas coletivas</h3>
+<ul>
+<li><span>Funcional</span><span>Seg, qua e sex · 6h e 19h</span></li>
+<li><span>Spinning</span><span>Ter e qui · 7h e 20h</span></li>
+<li><span>Ritmos</span><span>Seg e qua · 20h</span></li>
+<li><span>Muay thai</span><span>Ter e qui · 19h</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head">
+<span class="kicker">Depoimentos</span>
+<h2>Quem treina aqui</h2>
+<p style="font-size:14px">Depoimentos ilustrativos deste site modelo.</p>
+</div>
+<div class="quotes">
+<figure class="quote"><blockquote>Treino às 5h antes do trabalho e a academia já está aberta e com professor. Perfeito pra mim.</blockquote><figcaption>Anderson, aluno há 1 ano</figcaption></figure>
+<figure class="quote"><blockquote>Comecei sem saber nada e o professor montou meu treino do zero. Hoje não fico sem.</blockquote><figcaption>Priscila, aluna do plano anual</figcaption></figure>
+<figure class="quote"><blockquote>Preço justo, ar-condicionado e aparelho sempre funcionando. O muay thai é o melhor da semana.</blockquote><figcaption>Rafael, aluno de muay thai</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="trial" id="experimental">
+<div class="wrap">
+<div>
+<h2>Sua primeira aula é por nossa conta</h2>
+<p>Chame no WhatsApp, escolha o dia e venha conhecer. Rua do Ferro, 210, Vida Nova, Lauro de Freitas - BA.</p>
+</div>
+<a class="btn btn-navy" href="https://wa.me/5571900000000" data-wa="Olá! Quero agendar minha aula experimental na Pulso Forte. Melhor dia e horário: ">Agende sua aula experimental</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span><b>Academia Pulso Forte</b> · (71) 90000-0000 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Vida+Nova,+Lauro+de+Freitas+-+BA" target="_blank" rel="noopener">Ver no mapa</a></span>
+<span>Site modelo desenvolvido por <a href="../">Darlan Hora</a></span>
+</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5571900000000" data-wa="Olá! Quero agendar minha aula experimental na Pulso Forte." aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"></path></svg></a>
+
+<script>
+(function(){
+var NUM='5571900000000';
+document.querySelectorAll('[data-wa]').forEach(function(a){
+a.href='https://wa.me/'+NUM+'?text='+encodeURIComponent(a.getAttribute('data-wa'));
+a.target='_blank';a.rel='noopener';
+});
+var hdr=document.querySelector('.hdr'),btn=document.querySelector('.menu-btn');
+if(hdr&&btn){
+btn.addEventListener('click',function(){var o=hdr.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');});
+hdr.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){hdr.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Abrir menu');});});
+}
+document.querySelectorAll('[data-carousel]').forEach(function(c){
+var track=c.querySelector('.track');
+c.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){
+track.scrollBy({left:track.clientWidth*0.8*parseInt(b.getAttribute('data-dir'),10)});
+});});
+});
+})();
+</script>
+</body>
+</html>
