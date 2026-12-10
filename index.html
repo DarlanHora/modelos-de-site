@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo+Black&amp;family=Baloo+2:wght@800&amp;family=Cormorant+Garamond:wght@600&amp;family=Lilita+One&amp;family=Plus+Jakarta+Sans:wght@800&amp;family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-.brand-bar{max-width:1100px;margin:0 auto;padding:20px clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.brand-bar{max-width:1200px;margin:0 auto;padding:12px clamp(20px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 .brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:#16181D}
 .mark{position:relative;width:48px;height:48px;border-radius:50%;background:#1e1e2c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;flex:none;box-shadow:0 6px 14px rgba(20,22,40,.22),inset 1px 1px 2px rgba(255,255,255,.08),inset 5px 5px 10px rgba(0,0,0,.45)}
 .mark::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dotted #B9BCC8}
@@ -22,39 +22,42 @@
 .ig:hover{background:#fff}
 @media (prefers-reduced-motion:reduce){.colon{animation:none}}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F4F4F1;color:#16181D}
-main{max-width:1100px;margin:0 auto;padding:clamp(40px,7vw,96px) clamp(20px,4vw,48px)}
-h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(36px,5vw,60px);line-height:1.05;margin:0 0 16px;letter-spacing:-1px}
-.lead{font-size:18px;line-height:1.6;color:#4A4F5A;max-width:600px;margin:0 0 48px}
-.grid{display:flex;flex-wrap:wrap;gap:24px}
-.card{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;border:1px solid #E2E2DC;transition:transform .2s ease,box-shadow .2s ease}
+main{max-width:1200px;margin:0 auto;padding:clamp(8px,1.5vw,20px) clamp(20px,4vw,48px) clamp(40px,6vw,72px)}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,3.6vw,46px);line-height:1.05;margin:0 0 8px;letter-spacing:-1px}
+.lead{font-size:17px;line-height:1.55;color:#4A4F5A;max-width:640px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+.card{min-width:0;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;border:1px solid #E2E2DC;transition:transform .2s ease,box-shadow .2s ease}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
-.thumb{height:220px;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.thumb{height:136px;padding:20px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
 .pt{background:#0E0E0E;color:#F2F2F2}
-.pt strong{font-family:Anton,Impact,sans-serif;font-size:34px;letter-spacing:1px;text-transform:uppercase}
+.pt strong{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:1px;text-transform:uppercase}
 .pt span{color:#D4FF3A;font-size:12px;font-weight:700;letter-spacing:3px}
 .nu{background:#E3EFE6;color:#1E4636}
-.nu strong{font-family:"Space Grotesk",sans-serif;font-size:34px}
+.nu strong{font-family:"Space Grotesk",sans-serif;font-size:26px}
 .nu span{color:#1E4636;font-size:14px}
 .de{background:#F4F8FB;color:#102A37;border-bottom:1px solid #DCE7EE}
-.de strong{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:30px;letter-spacing:-.5px}
+.de strong{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:26px;letter-spacing:-.5px}
 .de span{color:#0B5C7A;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 .pe{background:#FFC531;color:#2A1B47}
-.pe strong{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:36px;line-height:1;color:#5B2BB5}
+.pe strong{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px;line-height:1;color:#5B2BB5}
 .pe span{align-self:flex-start;background:#FF7AA8;color:#2A1B47;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
 .sa{background:#FBF5F2;color:#3A1F2B;border-bottom:1px solid #EAD9D6}
-.sa strong{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:38px;line-height:1}
+.sa strong{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;line-height:1}
 .sa span{color:#9A4E5E;font-size:12px;letter-spacing:4px;text-transform:uppercase}
 .pz{background:#2B160E;color:#fff}
-.pz strong{font-family:"Lilita One",sans-serif;font-weight:400;font-size:38px;line-height:1}
+.pz strong{font-family:"Lilita One",sans-serif;font-weight:400;font-size:26px;line-height:1}
 .pz strong em{font-style:normal;color:#F4B41A}
 .pz span{align-self:flex-start;background:#C8261E;color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
 .ac{background:#0F1B33;color:#fff;border-bottom:4px solid #FF5A1F}
-.ac strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:30px;line-height:1.05;text-transform:uppercase}
+.ac strong{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:26px;line-height:1.05;text-transform:uppercase}
 .ac strong em{font-style:normal;color:#FF5A1F}
 .ac span{color:#C2CAE0;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border-left:3px solid #FF5A1F;padding-left:8px}
-.info{padding:24px 32px 32px;display:flex;flex-direction:column;gap:8px}
-.info h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:22px}
-.info p{margin:0;color:#4A4F5A;line-height:1.6}
+.info{padding:16px 24px 18px;display:flex;flex-direction:column;gap:5px;flex:1}
+.info .go{margin-top:auto;padding-top:6px}
+.info h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:20px}
+.info p{margin:0;color:#4A4F5A;line-height:1.5;font-size:15px}
 .go{margin-top:8px;font-weight:600;color:#16181D}
 footer{margin-top:64px;font-size:14px;color:#5A5F6A;display:flex;flex-wrap:wrap;gap:8px 24px}
 footer a{color:#16181D;display:inline-flex;align-items:center;min-height:44px}
